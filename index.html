@@ -1,0 +1,299 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closet Crush | Your style, your story</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SIGN IN -->
+  <div id="authScreen" class="auth-wrap">
+    <form id="authForm" class="auth-card">
+      <div class="logo">C</div>
+      <p class="eyebrow">YOUR PERSONAL STYLE SPACE</p>
+      <h1>Closet <i>Crush</i></h1>
+      <p class="muted">Your wardrobe. Your vibe. Your rules.</p>
+
+      <label>Your name
+        <input id="userName" placeholder="Enter your name" required>
+      </label>
+
+      <label>Email
+        <input id="userEmail" type="email" placeholder="you@example.com" required>
+      </label>
+
+      <button class="btn" type="submit">Enter my closet →</button>
+      <small class="muted">Demo sign-in only. Your details stay in this browser.</small>
+    </form>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">C</span>
+        <span><b>CLOSET CRUSH</b><small>YOUR PERSONAL STYLIST</small></span>
+      </div>
+
+      <div class="user-mini">
+        <span class="avatar" id="sideInitial">S</span>
+        <span><b id="sideName">Style lover</b><small>Personal wardrobe</small></span>
+      </div>
+
+      <nav>
+        <button class="nav active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav" data-view="wardrobe">▦ <span>My wardrobe</span></button>
+        <button class="nav" data-view="suggestions">✧ <span>Outfit suggestions</span></button>
+        <button class="nav" data-view="saved">♡ <span>Saved outfits</span></button>
+        <button class="nav" data-view="notifications">♧ <span>Notifications</span></button>
+      </nav>
+
+      <div class="side-note">
+        <b>A LITTLE STYLE NOTE</b>
+        <p>Wear what makes you feel like yourself.</p>
+      </div>
+
+      <button id="logout" class="logout" type="button">↗ Log out</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span class="mobile-brand">CLOSET CRUSH</span>
+        <span id="today"></span>
+        <span class="avatar" id="topInitial">S</span>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="view active">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL STYLE SPACE</p>
+            <h1>Your style, <i>your story.</i></h1>
+            <p class="muted">A little inspiration for getting dressed today.</p>
+          </div>
+          <button class="btn" data-go="suggestions" type="button">Find my outfit →</button>
+        </div>
+
+        <div class="hero">
+          <div>
+            <span class="tag">TODAY'S INSPIRATION</span>
+            <h2>Make room for<br><i>new combinations.</i></h2>
+            <p>Mix pieces you already own and discover a look that feels completely you.</p>
+            <button class="light-btn" data-go="suggestions" type="button">Explore outfit ideas →</button>
+          </div>
+          <div class="hero-art">
+            <div class="sun"></div>
+            <div class="outfit-art">
+              <div class="art-shirt">✦</div>
+              <div class="art-pants"></div>
+              <div class="art-caption">THE EVERYDAY EDIT</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <div><p class="eyebrow">A QUICK LOOK</p><h2>Your wardrobe at a glance</h2></div>
+          <button class="link-btn" data-go="wardrobe" type="button">View wardrobe →</button>
+        </div>
+
+        <div class="stats">
+          <article><span class="stat-icon">▧</span><small>TOTAL ITEMS</small><strong id="total">0</strong><p>pieces in your closet</p></article>
+          <article><span class="stat-icon peach">♧</span><small>TOPS</small><strong id="tops">0</strong><p>ready to style</p></article>
+          <article><span class="stat-icon lilac">◇</span><small>BOTTOMS</small><strong id="bottoms">0</strong><p>mix and match</p></article>
+          <article><span class="stat-icon green">♡</span><small>SAVED LOOKS</small><strong id="savedTotal">0</strong><p>your favourites</p></article>
+        </div>
+
+        <div class="section-title">
+          <div><p class="eyebrow">START HERE</p><h2>What are you in the mood for?</h2></div>
+        </div>
+
+        <div class="quick">
+          <button data-go="wardrobe" type="button"><b>＋ Add a clothing item</b><small>Build your digital closet</small></button>
+          <button data-go="suggestions" type="button"><b>✧ Get outfit ideas</b><small>Style your wardrobe</small></button>
+          <button data-go="saved" type="button"><b>♡ See saved outfits</b><small>Your favourite combinations</small></button>
+        </div>
+      </section>
+
+      <!-- WARDROBE -->
+      <section id="wardrobe" class="view">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">THE GOOD STUFF</p>
+            <h1>My wardrobe</h1>
+            <p class="muted">Every piece has a possibility.</p>
+          </div>
+          <button class="btn" id="addOpen" type="button">＋ Add item</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="search" placeholder="Search your clothes...">
+          <select id="filter">
+            <option>All categories</option>
+            <option>Tops</option>
+            <option>Bottoms</option>
+            <option>Dresses</option>
+            <option>Shoes</option>
+            <option>Accessories</option>
+            <option>Outerwear</option>
+          </select>
+        </div>
+
+        <div id="clothesGrid" class="clothes-grid"></div>
+
+        <div id="wardrobeEmpty" class="empty">
+          <div>▧</div>
+          <h3>Your closet is waiting</h3>
+          <p>Add your first clothing item to start creating looks.</p>
+          <button class="btn" id="firstAdd" type="button">Add your first item</button>
+        </div>
+      </section>
+
+      <!-- OUTFIT SUGGESTIONS -->
+      <section id="suggestions" class="view">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">A LOOK THAT FEELS LIKE YOU</p>
+            <h1>Outfit suggestions</h1>
+            <p class="muted">Choose your vibe and find a combination from your wardrobe.</p>
+          </div>
+        </div>
+
+        <div class="preferences">
+          <label>Occasion
+            <select id="occasion">
+              <option>Everyday</option>
+              <option>College</option>
+              <option>Work</option>
+              <option>Party</option>
+              <option>Traditional</option>
+              <option>Date</option>
+            </select>
+          </label>
+
+          <label>Style
+            <select id="style">
+              <option>Casual</option>
+              <option>Minimal</option>
+              <option>Chic</option>
+              <option>Comfortable</option>
+              <option>Traditional</option>
+            </select>
+          </label>
+
+          <label>Weather
+            <select id="weather">
+              <option>Any weather</option>
+              <option>Sunny</option>
+              <option>Cold</option>
+              <option>Rainy</option>
+            </select>
+          </label>
+
+          <button class="btn" id="generate" type="button">✧ Create my look</button>
+        </div>
+
+        <div id="lookResult" class="result">
+          <div class="empty">
+            <div>✧</div>
+            <h3>Your next favourite look starts here</h3>
+            <p>Add clothes, choose your preferences and create an outfit.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED OUTFITS -->
+      <section id="saved" class="view">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+            <h1>Saved outfits</h1>
+            <p class="muted">Looks you loved, all in one place.</p>
+          </div>
+        </div>
+
+        <div id="savedGrid" class="saved-grid"></div>
+        <div id="savedEmpty" class="empty">
+          <div>♡</div>
+          <h3>No saved looks yet</h3>
+          <p>Generate an outfit you love and save it here.</p>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="notifications" class="view">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">A LITTLE REMINDER</p>
+            <h1>Notifications</h1>
+            <p class="muted">Updates from your Closet Crush space.</p>
+          </div>
+        </div>
+        <div id="noticeList" class="notice-list"></div>
+      </section>
+
+      <footer>Made with ♡ for your everyday style · CLOSET CRUSH</footer>
+    </main>
+  </div>
+
+  <!-- ADD CLOTHING MODAL -->
+  <div id="modal" class="modal-backdrop">
+    <form id="clothingForm" class="modal">
+      <button type="button" class="close" id="closeModal">×</button>
+      <p class="eyebrow">ADD TO YOUR COLLECTION</p>
+      <h2>A new closet crush</h2>
+      <p class="muted">Add a piece you love wearing.</p>
+
+      <label>Item name
+        <input id="itemName" required placeholder="e.g. White cotton shirt">
+      </label>
+
+      <div class="two">
+        <label>Category
+          <select id="category">
+            <option>Tops</option>
+            <option>Bottoms</option>
+            <option>Dresses</option>
+            <option>Shoes</option>
+            <option>Accessories</option>
+            <option>Outerwear</option>
+          </select>
+        </label>
+
+        <label>Color
+          <input id="color" required placeholder="e.g. White">
+        </label>
+      </div>
+
+      <div class="two">
+        <label>Size
+          <input id="size" placeholder="e.g. M / 28">
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="imageFile">Upload clothing photo</label>
+        <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp">
+        <p class="muted">Choose a photo from your device.</p>
+
+        <div class="image-divider">OR</div>
+
+        <label for="image">Paste image URL</label>
+        <input type="url" id="image" placeholder="https://example.com/clothing.jpg">
+        <div id="imagePreview" class="image-preview"></div>
+
+<button type="button" id="removeImage" class="secondary-btn hidden">
+  ✕ Remove photo
+</button>
+      </div>
+
+      <button class="btn full" type="submit">Add to my wardrobe</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
